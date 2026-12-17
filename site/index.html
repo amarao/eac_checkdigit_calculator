@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EAC check digit calculator</title>
+<link rel="stylesheet" href="./style.css">
+<main>
+<header><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#123653"/><path fill="#79edcf" d="M21 5 8 20h9l-2 11 13-16h-9z"/></svg> Cyprus electricity bills</header>
+<h1>EAC check digit calculator</h1>
+<p>Enter the account number and amount due from your electricity bill.</p>
+<section>
+<form autocomplete="off" novalidate>
+<label for="account">Account number</label>
+<input id="account" inputmode="numeric" placeholder="11 digits" required>
+<label for="amount">Amount due</label>
+<div class="money"><span>€</span><input id="amount" inputmode="decimal" placeholder="0.00" required></div>
+<label class="legacy"><input id="legacy" type="checkbox"> Allow negative amounts for older refunds</label>
+<div role="alert"></div>
+<button>Calculate check digits <span aria-hidden="true">→</span></button>
+</form>
+<aside>
+<h2>Check digits</h2>
+<output aria-label="Check digits"><b>–</b><b>–</b><b>–</b></output>
+<small id="hint">Your three digits will appear here.</small>
+<svg viewBox="0 0 360 142" aria-hidden="true">
+<circle cx="266" cy="74" r="37" fill="#ffd58d"/>
+<path fill="#9cded2" d="M0 94Q75 40 170 100T360 65V142H0"/>
+<path fill="#50b9af" d="M0 79Q78 139 180 104T360 109V142H0"/>
+<g stroke="#174660" fill="none" stroke-width="1.6" stroke-linejoin="round">
+<path d="M-5 9Q32 61 88 34Q208 107 365 13M-5 31Q35 82 79 55Q221 128 365 40"/>
+<path stroke-width="2.6" d="M80 130 102 9 124 130M98 29 86 34H118L106 29M95 48 78 55H126L109 48M91 70H113L85 104H119L91 70M98 34 110 55H94L106 34M85 104 123 128M119 104 81 128"/>
+</g>
+<path fill="#20787c" d="M0 111Q56 99 161 123T360 101V142H0"/>
+</svg>
+</aside>
+</section>
+<footer>Calculated on this device. No bill details are sent or saved by this page.</footer>
+<details><summary>About this calculator</summary>
+<p>This independent tool uses a formula reconstructed from EAC bills. Compare the result with your bill before paying. It cannot verify your account or balance.</p>
+<p>Keep leading zeros in the account number. For €155.41 enter 155.41 or 155,41. Some refunds have no code. Only enable older refunds for slips with printed check digits.</p>
+</details>
+</main>
+<script type="module" src="./app.mjs"></script>
+</html>
